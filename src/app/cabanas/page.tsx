@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Cabanas com piscina e academia em Carazinho · Clube 1992",
   description:
-    "Durma dentro do Clube 1992. Piscina (de novembro a março) e academia incluídas na estadia. A partir de R$ 150 por noite. Reserva pelo WhatsApp.",
+    "Durma dentro do Clube 1992. Piscina e academia incluídas na estadia. A partir de R$ 150 por noite. Reserva pelo WhatsApp.",
 };
 
 const MAPA_EMBED =
@@ -26,7 +26,7 @@ const MAPA_EMBED =
 const porQue = [
   {
     titulo: "Piscina e academia incluídas",
-    texto: "A piscina de novembro a março e a academia de segunda a sábado, sem custo extra.",
+    texto: "A piscina o ano todo e a academia de segunda a sábado, sem custo extra.",
     src: "/img/site/pool-sunset.webp",
     alt: "Piscina do clube no fim da tarde",
   },
@@ -60,7 +60,7 @@ const passos = [
 const faq = [
   { p: "Aceita animais?", r: "Sim." },
   { p: "E crianças?", r: "Colchão no chão para até 2 crianças da família, sem custo extra." },
-  { p: "A piscina funciona o ano todo?", r: "Não, de novembro a março." },
+  { p: "A piscina funciona o ano todo?", r: "Sim, das 9h às 12h30 e das 13h30 às 18h30." },
   { p: "Check-in e check-out?", r: "A partir das 14h e até as 12h." },
   { p: "Cancelamento?", r: "Pagamento integral para reservar, sem reembolso." },
   { p: "Estadia mínima?", r: "1 noite." },
@@ -94,8 +94,8 @@ export default function CabanasPage() {
               Cabanas com piscina e academia em Carazinho
             </h1>
             <p data-fade className="mt-6 max-w-xl text-lg leading-relaxed text-bone/80">
-              Durma dentro do Clube 1992. Piscina (de novembro a março) e
-              academia incluídas na estadia.
+              Durma dentro do Clube 1992. Piscina e academia incluídas na
+              estadia, o ano todo.
             </p>
             {hospedagem.precoAPartirDe !== null && (
               <p data-fade className="mt-6">

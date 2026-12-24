@@ -142,14 +142,17 @@ export default function HomeMotion({
             type: "lines",
             mask: "lines",
             autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
+            onSplit: (self) => {
+              // folga no topo da máscara para não cortar o acento das maiúsculas (ATÉ, NÃO)
+              gsap.set(self.masks, { paddingTop: "0.2em", marginTop: "-0.2em" });
+              return gsap.from(self.lines, {
                 yPercent: 105,
                 duration: 1.1,
                 ease: "expo.out",
                 stagger: 0.09,
                 scrollTrigger: { trigger: el, start: "top 85%", once: true },
-              }),
+              });
+            },
           });
         });
 

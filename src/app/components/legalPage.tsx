@@ -9,11 +9,13 @@ export default function LegalPage({
   titulo,
   intro,
   secoes,
+  atualizadaEm = POLITICAS_ATUALIZADAS_EM,
 }: {
   eyebrow: string;
   titulo: string;
   intro: React.ReactNode;
   secoes: Secao[];
+  atualizadaEm?: string;
 }) {
   return (
     <main className="bg-bone text-ink">
@@ -22,7 +24,7 @@ export default function LegalPage({
         <h1 className="mt-3 font-display text-5xl font-black uppercase leading-[0.9] md:text-7xl">
           {titulo}
         </h1>
-        <p className="mt-4 text-sm text-ink/60">Última atualização: {POLITICAS_ATUALIZADAS_EM}.</p>
+        <p className="mt-4 text-sm text-ink/60">Última atualização: {atualizadaEm}.</p>
         <div className="mt-8 text-lg leading-relaxed text-ink/80">{intro}</div>
 
         <ol className="mt-12 space-y-10">

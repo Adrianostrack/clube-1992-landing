@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Photo from "../components/photo";
 import ReservarLink from "../components/reservarLink";
+import WhatsLink from "../components/whatsLink";
 import HomeMotion from "../components/motion/homeMotion";
 import Diretoria from "../components/diretoria";
 import { PlacasFiliacao, SeloFiliacao } from "../components/filiacoes";
 import {
   ESTADIO_MATERIA_URL,
+  alojamento,
   alojamentoItens,
   alojamentos,
   FRASE_BASE,
@@ -20,7 +22,6 @@ import {
   whatsapp,
 } from "../data/club";
 
-const ASSOCIE = whatsapp("Olá! Quero saber como me associar ao Clube 1992.");
 const VISITA = whatsapp("Olá! Quero agendar o dia grátis para conhecer o Clube 1992.");
 
 const poolTimes = [
@@ -45,14 +46,14 @@ const moreAreas = [
   {
     n: "03",
     title: "Quadras de society",
-    text: "Quadras abertas e fechadas, com iluminação para jogar à noite.",
+    text: "Três quadras, abertas e fechadas, com iluminação para jogar à noite. Uma é reservada aos atletas alojados e não é alugada.",
     src: "/img/site/football-field.webp",
     alt: "Quadra de society iluminada à noite",
   },
   {
     n: "04",
     title: "Beach tennis",
-    text: "Quadras de areia para jogar o ano todo.",
+    text: "Três quadras de areia para jogar o ano todo.",
     src: "/img/site/beach-tennis.webp",
     alt: "Jogadora sacando no beach tennis",
   },
@@ -111,15 +112,13 @@ export default function Home() {
             >
               Conhecer as cabanas
             </a>
-            <a
-              data-magnetic
-              href={ASSOCIE}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WhatsLink
+              assunto="SOCIO"
+              magnetic
               className="rounded-full border border-bone/40 px-7 py-4 text-center font-semibold hover:border-gold hover:text-gold transition-colors"
             >
               Associe-se
-            </a>
+            </WhatsLink>
           </div>
           <SeloFiliacao className="mt-10 md:hidden" />
           </div>
@@ -230,7 +229,7 @@ export default function Home() {
               )}
               <span className="mt-4 flex flex-wrap gap-2">
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
-                  Piscina inclusa · novembro a março
+                  Piscina inclusa · o ano todo
                 </span>
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
                   Academia inclusa
@@ -296,7 +295,7 @@ export default function Home() {
                 <h3 className="font-display text-4xl font-extrabold uppercase leading-none">Piscinas</h3>
                 <p data-fade className="mt-3 text-ink/70">
                   Piscina principal com ilhas de palmeira, piscinas menores ao
-                  lado e o 1992 desenhado no fundo. Aberta de novembro a março.
+                  lado e o 1992 desenhado no fundo. Aberta o ano todo.
                 </p>
               </div>
             </div>
@@ -315,7 +314,7 @@ export default function Home() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-bone/70">
-                Diária por pessoa, de novembro a março. Das 9h às 12h30 e das 13h30 às 18h30.
+                Diária por pessoa, o ano todo. Das 9h às 12h30 e das 13h30 às 18h30.
               </p>
               <ReservarLink
                 piscina
@@ -427,6 +426,14 @@ export default function Home() {
               <PlacasFiliacao />
             </div>
 
+            <Link
+              data-magnetic
+              href="/atletas"
+              className="mt-10 inline-block rounded-full bg-gold px-7 py-4 text-center font-semibold text-ink transition-colors hover:bg-bone"
+            >
+              Escolinha e competição
+            </Link>
+
             <dl className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8">
               <div>
                 <dd data-count="300" data-prefix="+" className="font-display text-6xl font-black leading-none tabular-nums">+300</dd>
@@ -476,15 +483,15 @@ export default function Home() {
         <div className="border-t border-white/10">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-20 md:px-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-gold">Moradia dos atletas</p>
+              <p className="eyebrow text-gold">Alojamento</p>
               <h3 data-split className="mt-3 font-display text-5xl font-black uppercase leading-[0.9] md:text-7xl">
-                Seis dormitórios dentro do clube.
+                Para até {alojamento.capacidade} atletas, dentro do clube.
               </h3>
             </div>
             <div className="lg:col-span-6 lg:col-start-7 lg:pt-8">
               <p data-fade className="leading-relaxed text-bone/75">
-                Todos os atletas recebem roupa de cama, colchão, toalhas de
-                banho e de rosto, fornecidos pelo clube sem custo.
+                São dois alojamentos. Todos os atletas recebem roupa de cama, colchão, toalhas de
+                banho e de rosto, fornecidos pelo clube.
               </p>
               <ul data-fade className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-bone/80 sm:grid-cols-2">
                 {alojamentoItens.map((item) => (
@@ -494,12 +501,18 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <Link
+                href="/alojamento"
+                className="mt-8 inline-flex items-center gap-3 font-semibold underline decoration-gold decoration-2 underline-offset-8 hover:text-gold"
+              >
+                Vídeo, valor e rotina do alojamento <span aria-hidden>→</span>
+              </Link>
             </div>
           </div>
 
           <div
             className="snap-gallery mt-12 flex gap-3 overflow-x-auto scroll-px-5 px-5 pb-24 md:scroll-px-8 md:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
-            aria-label="Fotos dos dormitórios"
+            aria-label="Fotos do alojamento"
           >
             {alojamentos.map((a) => (
               <figure key={a.src} className="w-[78vw] shrink-0 sm:w-[24rem]">
@@ -609,8 +622,7 @@ export default function Home() {
             </h2>
             <p data-fade className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80">
               Você conhece o clube por um dia, sem pagar nada. Gostou, a gente
-              conversa sobre os planos. Não precisa comprar cota e tem plano
-              de 6 meses para a família.
+              conversa sobre os planos. Não precisa comprar cota.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -622,15 +634,13 @@ export default function Home() {
               >
                 Agendar meu dia grátis
               </a>
-              <a
+              <Link
                 data-magnetic
-                href={ASSOCIE}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/planos"
                 className="rounded-full border border-ink/40 px-7 py-4 text-center font-semibold hover:border-ink transition-colors"
               >
-                Ver planos de sócio
-              </a>
+                Ver planos
+              </Link>
             </div>
           </div>
 

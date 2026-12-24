@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Big_Shoulders_Display, Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
@@ -10,8 +10,8 @@ import Analytics from "./components/analytics";
 import "lenis/dist/lenis.css";
 
 // Roda antes da pintura: pula o preloader se já foi visto nesta sessão
-// ou se o sistema pede menos movimento.
-const preloaderGate = `try{if(sessionStorage.getItem('c1992-loaded')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('skip-preloader');document.documentElement.dataset.loaded='1'}}catch(e){}`;
+// se o sistema pede menos movimento, ou se a pessoa chegou por /planos (página dos anúncios).
+const preloaderGate = `try{if(/^\\/planos/.test(location.pathname)||sessionStorage.getItem('c1992-loaded')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('skip-preloader');document.documentElement.dataset.loaded='1'}}catch(e){}`;
 
 // Google Tag Manager (código oficial, as duas partes). O GA4 fica dentro do GTM.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5BJKCQR6";
@@ -35,15 +35,23 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','${META_PIXEL_ID}');fbq('track','PageView');}`;
 
-const display = Big_Shoulders_Display({
-  subsets: ["latin"],
-  weight: ["600", "800", "900"],
+// Fontes no repositório (Big Shoulders Display e Archivo, variáveis, só latim).
+// Com next/font/google o build quebrava quando o Google devolvia a fonte sem extensão na URL.
+const display = localFont({
+  src: [
+    { path: "./fonts/big-shoulders-display.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/big-shoulders-display.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/big-shoulders-display.woff2", weight: "900", style: "normal" },
+  ],
   variable: "--font-display",
 });
 
-const body = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const body = localFont({
+  src: [
+    { path: "./fonts/archivo.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/archivo.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/archivo.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-body",
 });
 
