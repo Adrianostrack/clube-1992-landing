@@ -229,7 +229,7 @@ export default function Home() {
               )}
               <span className="mt-4 flex flex-wrap gap-2">
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
-                  Piscina inclusa · novembro a março
+                  Piscina inclusa · o ano todo
                 </span>
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
                   Academia inclusa
@@ -295,7 +295,7 @@ export default function Home() {
                 <h3 className="font-display text-4xl font-extrabold uppercase leading-none">Piscinas</h3>
                 <p data-fade className="mt-3 text-ink/70">
                   Piscina principal com ilhas de palmeira, piscinas menores ao
-                  lado e o 1992 desenhado no fundo. Aberta de novembro a março.
+                  lado e o 1992 desenhado no fundo. Aberta o ano todo.
                 </p>
               </div>
             </div>
@@ -314,7 +314,7 @@ export default function Home() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-bone/70">
-                Diária por pessoa, de novembro a março. Das 9h às 12h30 e das 13h30 às 18h30.
+                Diária por pessoa, o ano todo. Das 9h às 12h30 e das 13h30 às 18h30.
               </p>
               <ReservarLink
                 piscina
@@ -490,7 +490,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 lg:col-start-7 lg:pt-8">
               <p data-fade className="leading-relaxed text-bone/75">
-                Todos os atletas recebem roupa de cama, colchão, toalhas de
+                São dois alojamentos. Todos os atletas recebem roupa de cama, colchão, toalhas de
                 banho e de rosto, fornecidos pelo clube.
               </p>
               <ul data-fade className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-bone/80 sm:grid-cols-2">

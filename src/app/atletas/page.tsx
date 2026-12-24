@@ -61,6 +61,10 @@ export default function AtletasPage() {
                 A temporada de {competicao.temporada} ainda não está definida. A
                 apresentação será {competicao.apresentacao}.
               </p>
+              <p className="mt-4 text-bone/80">
+                O clube está em processo para conquistar o certificado de clube
+                formador.
+              </p>
               <div className="mt-8 lg:mt-auto lg:pt-8">
                 <WhatsLink
                   assunto="COMPETICAO"
@@ -137,7 +141,8 @@ export default function AtletasPage() {
             </h2>
             <p className="mt-5 leading-relaxed text-bone/80">
               No vídeo, o Adriano mostra o clube, o refeitório e a rotina de quem
-              fica no alojamento. Capacidade para {alojamento.capacidade} atletas.
+              fica no alojamento. São dois alojamentos, com capacidade total para{" "}
+              {alojamento.capacidade} atletas.
             </p>
             <Link
               href="/alojamento"

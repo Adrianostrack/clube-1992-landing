@@ -10,7 +10,7 @@ import { alojamento, alojamentoItens, alojamentos, formatPreco } from "../data/c
 export const metadata: Metadata = {
   title: "Alojamento para atletas · Clube 1992, Carazinho",
   description:
-    "Vídeo, fotos, valor e rotina do alojamento do Clube 1992 em Carazinho. Quartos para 4 e para 6 atletas, com capacidade para 50.",
+    "Vídeo, fotos, valor e rotina do alojamento do Clube 1992 em Carazinho. Dois alojamentos, com quartos para 4 e para 6 atletas e capacidade total para 50.",
 };
 
 const SECTIONS = [
@@ -50,8 +50,8 @@ export default function AlojamentoPage() {
               Alojamento para atletas
             </h1>
             <p className="text-lg leading-relaxed text-bone/80 lg:col-span-4">
-              Fica dentro do Clube 1992, em Carazinho. Capacidade para{" "}
-              {alojamento.capacidade} atletas.
+              São dois alojamentos dentro do Clube 1992, em Carazinho, com
+              capacidade total para {alojamento.capacidade} atletas.
             </p>
           </div>
           <div className="mt-10">
@@ -59,7 +59,7 @@ export default function AlojamentoPage() {
           </div>
         </div>
 
-        {/* Fotos da estrutura (as novas do Adriano entram em data/club.ts) */}
+        {/* Fotos da estrutura (lista em data/club.ts) */}
         <div
           className="snap-gallery flex gap-3 overflow-x-auto scroll-px-5 px-5 pb-20 md:scroll-px-8 md:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
           aria-label="Fotos do alojamento"

@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 
 const SECTIONS = [{ id: "topo", label: "Trajetória" }];
 
-const trajetoria = [
+const trajetoria: {
+  titulo: string;
+  texto: string;
+  foto?: { src: string; alt: string; legenda: string };
+}[] = [
   {
     titulo: "Carazinho e Caxias do Sul",
     texto:
@@ -20,11 +24,16 @@ const trajetoria = [
   },
   {
     titulo: "Profissional",
-    texto: "Assinou o primeiro contrato profissional com o Juventude e depois jogou três anos na Chapecoense.",
+    texto: "Aos 17 anos, assinou o primeiro contrato profissional com o Juventude. Depois, jogou três anos na Chapecoense.",
   },
   {
     titulo: "Exterior",
     texto: "Aos 21 anos, foi para fora do país. Jogou na Croácia, na Bósnia e na Sérvia, e também passou pela Indonésia.",
+    foto: {
+      src: "/img/idealizador/camisa-indonesia.webp",
+      alt: "Camisa 10 do Mitra Kukar com o nome Adriano Strack, emoldurada em uma parede de tijolos",
+      legenda: "Camisa do Mitra Kukar, da Indonésia, exposta no alojamento do clube.",
+    },
   },
   {
     titulo: "Clube 1992",
@@ -64,6 +73,12 @@ export default function IdealizadorPage() {
                 <li key={t.titulo} data-fade className="border-b border-ink/20 py-8">
                   <h2 className="font-display text-4xl font-extrabold uppercase leading-none md:text-5xl">{t.titulo}</h2>
                   <p className="mt-4 text-lg leading-relaxed text-ink/80">{t.texto}</p>
+                  {t.foto && (
+                    <figure className="mt-6 max-w-xs">
+                      <Photo src={t.foto.src} alt={t.foto.alt} className="aspect-[6/5] rounded-[1rem]" sizes="320px" />
+                      <figcaption className="mt-3 text-sm text-ink/65">{t.foto.legenda}</figcaption>
+                    </figure>
+                  )}
                 </li>
               ))}
             </ol>

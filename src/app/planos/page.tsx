@@ -139,8 +139,8 @@ export default function PlanosPage() {
               </div>
             </dl>
             <p className="mt-5 leading-relaxed text-ink/75">
-              Por pessoa, para usar a piscina de novembro a março, das 9h às
-              12h30 e das 13h30 às 18h30.
+              Por pessoa, para usar a piscina em qualquer época do ano, das
+              9h às 12h30 e das 13h30 às 18h30.
             </p>
             <ReservarLink
               piscina
@@ -161,8 +161,8 @@ export default function PlanosPage() {
                 As 5 cabanas
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-bone/75">
-                Para dormir dentro do clube, com piscina de novembro a março e
-                academia incluídas. A partir de {formatPreco(hospedagem.diaria1)} por noite.
+                Para dormir dentro do clube, com piscina e academia
+                incluídas. A partir de {formatPreco(hospedagem.diaria1)} por noite.
               </p>
             </div>
             <Link

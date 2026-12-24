@@ -86,7 +86,7 @@ export const FRASE_BASE =
   "Cabanas dentro do Clube 1992, em Carazinho, com piscina e academia para hóspedes.";
 
 export const DESCRICAO_BASE =
-  "Cabana de madeira dentro do Clube 1992, em Carazinho (RS). Você usa a piscina (de novembro a março) e a academia durante a estadia, além dos quiosques e da área de churrasco do clube. A cabana tem cama confortável, ar-condicionado, Smart TV, Wi‑Fi, kit de toalhas e estacionamento gratuito e seguro. Banheiro privativo e cozinha com utensílios básicos. Ideal para casais.";
+  "Cabana de madeira dentro do Clube 1992, em Carazinho (RS). Você usa a piscina, aberta o ano todo, e a academia durante a estadia, além dos quiosques e da área de churrasco do clube. A cabana tem cama confortável, ar-condicionado, Smart TV, Wi‑Fi, kit de toalhas e estacionamento gratuito e seguro. Banheiro privativo e cozinha com utensílios básicos. Ideal para casais.";
 
 export const hospedagem = {
   diaria1: 150, // 1 pessoa, todos os dias, igual nas 5 cabanas
@@ -117,10 +117,10 @@ export const regrasHospedagem = [
 ];
 
 export const TEXTO_PISCINA_ACADEMIA =
-  "Durante a estadia, você usa a piscina (de novembro a março, das 9h às 12h30 e das 13h30 às 18h30) e a academia (segunda a sexta, das 6h às 22h; sábado, das 9h às 17h; fechada aos domingos). Pedimos que respeite os horários e as regras de cada área.";
+  "Durante a estadia, você usa a piscina (o ano todo, das 9h às 12h30 e das 13h30 às 18h30) e a academia (segunda a sexta, das 6h às 22h; sábado, das 9h às 17h; fechada aos domingos). Pedimos que respeite os horários e as regras de cada área.";
 
 export const horariosAreas = [
-  { area: "Piscina", quando: "Das 9h às 12h30 e das 13h30 às 18h30", obs: "Temporada de verão, de novembro a março" },
+  { area: "Piscina", quando: "Das 9h às 12h30 e das 13h30 às 18h30", obs: "Aberta o ano todo" },
   { area: "Academia", quando: "Segunda a sexta, das 6h às 22h", obs: "Aberta para hóspedes e sócios" },
   { area: "Academia", quando: "Sábado, das 9h às 17h", obs: "Fechada aos domingos" },
 ];
@@ -132,7 +132,7 @@ export const codigoReserva = (origem: Origem, cabana?: number) =>
 export const mensagemReserva = (cabana?: number) =>
   cabana ? `Olá! Quero reservar a Cabana ${cabana}.` : "Olá! Quero saber qual cabana está disponível.";
 
-// Piscina para quem não é sócio (day use). Mesmos horários da temporada.
+// Piscina para quem não é sócio (day use). Vale o ano todo, nos mesmos horários.
 export const diariaPiscina = {
   adulto: 40,
   crianca: 20, // até 12 anos
@@ -153,7 +153,7 @@ export type Assunto = keyof typeof contatos;
 // Planos. Dados do briefing do Adriano (23/12/2026).
 export type Plano = { nome: string; valor: number; condicao: string };
 
-// Planos de sócio: o Adriano ainda vai definir. Enquanto a lista estiver vazia,
+// Planos de sócio: atendimento pelo WhatsApp. Enquanto a lista estiver vazia,
 // a página de planos mostra só o convite para o WhatsApp, sem valores.
 export const planosSocio: Plano[] = [];
 
@@ -175,7 +175,7 @@ export const camisaTreino = 70;
 
 export const competicao = {
   temporada: 2027,
-  apresentacao: "em fevereiro, com data a confirmar",
+  apresentacao: "em 8 de fevereiro",
   citadasNoVideo: [
     "Gaúchão sub-13, sub-15 e sub-17",
     "Sub-20 em 2026",
@@ -246,7 +246,7 @@ export const alojamentos: { dorm: string; src: string; alt: string }[] = [
 ];
 
 export const alojamento = {
-  capacidade: 50,
+  capacidade: 50, // total dos dois alojamentos
   mensalidade: 1800, // temporada 2027, sem café da manhã
   temporada: 2027,
 };
@@ -299,6 +299,6 @@ export const estadioFotos = [
 // Página do idealizador
 export const idealizador = {
   nome: "Adriano Strack",
-  foto: null as string | null, // ex.: "/img/idealizador/adriano.webp"
+  foto: "/img/idealizador/adriano.webp" as string | null,
   mostrarProjetos: false, // mostra o bloco de outros projetos
 };
