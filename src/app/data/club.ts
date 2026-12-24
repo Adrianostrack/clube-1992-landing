@@ -13,7 +13,7 @@ export const RAZAO_SOCIAL = "1992 CLUBE";
 export const CNPJ = "36.705.767/0001-63";
 export const NOME_ENTIDADE = RAZAO_SOCIAL || "Clube 1992";
 export const POLITICAS_ATUALIZADAS_EM = "24 de novembro de 2026";
-export const PRIVACIDADE_ATUALIZADA_EM = "23 de dezembro de 2026";
+export const PRIVACIDADE_ATUALIZADA_EM = "24 de dezembro de 2026";
 
 export const whatsapp = (message?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${

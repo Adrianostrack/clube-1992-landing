@@ -99,7 +99,6 @@ export default function PrivacidadePage() {
               <p>Não vendemos dados pessoais. Eles passam apenas pelos serviços que usamos para funcionar:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>WhatsApp (Meta), onde acontecem as conversas.</li>
-                <li>Kommo, sistema onde organizamos os atendimentos.</li>
                 <li>Google (Tag Manager e Analytics) e Meta (Pixel), para medir visitas e anúncios.</li>
                 <li>YouTube (Google), só quando você dá play em um vídeo do site.</li>
                 <li>Contabilidade e órgãos públicos, quando a lei exigir.</li>
