@@ -10,8 +10,8 @@ import Analytics from "./components/analytics";
 import "lenis/dist/lenis.css";
 
 // Roda antes da pintura: pula o preloader se já foi visto nesta sessão
-// ou se o sistema pede menos movimento.
-const preloaderGate = `try{if(sessionStorage.getItem('c1992-loaded')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('skip-preloader');document.documentElement.dataset.loaded='1'}}catch(e){}`;
+// se o sistema pede menos movimento, ou se a pessoa chegou por /planos (página dos anúncios).
+const preloaderGate = `try{if(/^\\/planos/.test(location.pathname)||sessionStorage.getItem('c1992-loaded')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('skip-preloader');document.documentElement.dataset.loaded='1'}}catch(e){}`;
 
 // Google Tag Manager (código oficial, as duas partes). O GA4 fica dentro do GTM.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5BJKCQR6";

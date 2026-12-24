@@ -3,21 +3,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mensagemReserva, whatsapp } from "../data/club";
+import { codigoReserva, contatos, mensagemReserva, whatsapp } from "../data/club";
 import { useOrigem } from "./reservarLink";
 import { entidades } from "./filiacoes";
 
 const clubLinks = [
   { href: "/home#clube", label: "O clube" },
+  { href: "/planos", label: "Planos" },
   { href: "/cabanas", label: "Cabanas" },
   { href: "/home#estrutura", label: "Estrutura" },
-  { href: "/home#futebol", label: "Futebol" },
+  { href: "/atletas", label: "Atletas" },
   { href: "/home#estadio", label: "Estádio" },
   { href: "/transparency", label: "Transparência" },
 ];
 
-// Página das cabanas: menu enxuto, só logo e botão de WhatsApp (meta única da página)
-const cabanasLinks: { href: string; label: string }[] = [];
+// Cabanas e planos: menu enxuto, só logo e botão de WhatsApp (meta única da página)
+const semLinks: { href: string; label: string }[] = [];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,11 +26,17 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/home" || pathname === "/home/" || pathname === "/";
   const isCabanas = pathname?.startsWith("/cabanas") ?? false;
-  const links = isCabanas ? cabanasLinks : clubLinks;
+  const isPlanos = pathname?.startsWith("/planos") ?? false;
+  const enxuto = isCabanas || isPlanos;
+  const links = enxuto ? semLinks : clubLinks;
   const origem = useOrigem();
   const cta = isCabanas
-    ? { label: "Reservar pelo WhatsApp", href: whatsapp(mensagemReserva(origem)) }
-    : { label: "Associe-se", href: whatsapp("Olá! Quero saber como me associar ao Clube 1992.") };
+    ? { label: "Reservar pelo WhatsApp", href: whatsapp(mensagemReserva()), codigo: codigoReserva(origem) }
+    : {
+        label: isPlanos ? "Quero ser sócio" : "Associe-se",
+        href: whatsapp(contatos.SOCIO),
+        codigo: `${origem}-SOCIO`,
+      };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -109,6 +116,7 @@ export default function Navbar() {
             <NavCrests show={showCrests} />
             <a
               href={cta.href}
+              data-codigo={cta.codigo}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-gold px-5 py-2.5 font-semibold text-ink hover:bg-bone transition-colors"
@@ -121,9 +129,11 @@ export default function Navbar() {
             <NavCrests show={showCrests} compact />
           </div>
 
+          {/* Em /planos o botão do celular é a barra fixa no rodapé da tela */}
           {isCabanas && (
             <a
               href={cta.href}
+              data-codigo={cta.codigo}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink lg:hidden"
@@ -133,7 +143,7 @@ export default function Navbar() {
           )}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`-mr-2 p-2 text-bone lg:hidden ${isCabanas ? "hidden" : ""}`}
+            className={`-mr-2 p-2 text-bone lg:hidden ${enxuto ? "hidden" : ""}`}
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
           >
@@ -167,6 +177,7 @@ export default function Navbar() {
             ))}
             <a
               href={cta.href}
+              data-codigo={cta.codigo}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 rounded-full bg-gold py-4 text-center font-semibold text-ink"

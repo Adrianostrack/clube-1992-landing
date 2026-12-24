@@ -13,6 +13,7 @@ export const RAZAO_SOCIAL = "1992 CLUBE";
 export const CNPJ = "36.705.767/0001-63";
 export const NOME_ENTIDADE = RAZAO_SOCIAL || "Clube 1992";
 export const POLITICAS_ATUALIZADAS_EM = "24 de novembro de 2026";
+export const PRIVACIDADE_ATUALIZADA_EM = "23 de dezembro de 2026";
 
 export const whatsapp = (message?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${
@@ -124,12 +125,12 @@ export const horariosAreas = [
   { area: "Academia", quando: "Sábado, das 9h às 17h", obs: "Fechada aos domingos" },
 ];
 
-// Código de origem nas mensagens do WhatsApp (o Kommo preenche o campo Origem com ele)
+// Origem da visita e código do botão (ex.: SITE-C3, IG-SOCIO). Vão só para a medição (data-codigo), não para a mensagem.
 export type Origem = "SITE" | "GADS" | "IG";
-export const mensagemReserva = (origem: Origem, cabana?: number) =>
-  cabana
-    ? `Olá! Quero reservar a Cabana ${cabana}. Código: ${origem}-C${cabana}`
-    : `Olá! Quero saber qual cabana está disponível. Código: ${origem}-GERAL`;
+export const codigoReserva = (origem: Origem, cabana?: number) =>
+  `${origem}-${cabana ? `C${cabana}` : "GERAL"}`;
+export const mensagemReserva = (cabana?: number) =>
+  cabana ? `Olá! Quero reservar a Cabana ${cabana}.` : "Olá! Quero saber qual cabana está disponível.";
 
 // Piscina para quem não é sócio (day use). Mesmos horários da temporada.
 export const diariaPiscina = {
@@ -138,8 +139,54 @@ export const diariaPiscina = {
   idadeCrianca: 12,
 };
 
-export const mensagemPiscina = (origem: Origem) =>
-  `Olá! Quero a diária da piscina do Clube 1992. Código: ${origem}-PISCINA`;
+export const mensagemPiscina = "Olá! Quero a diária da piscina do Clube 1992.";
+
+// Assuntos dos botões de WhatsApp fora das cabanas (segunda parte do código, ex.: IG-SOCIO)
+export const contatos = {
+  SOCIO: "Olá! Quero ser sócio do Clube 1992.",
+  ESCOLINHA: "Olá! Quero agendar a aula gratuita da escolinha do Clube 1992.",
+  COMPETICAO: "Olá! Quero saber sobre as equipes de competição do Clube 1992.",
+  ALOJAMENTO: "Olá! Quero saber sobre o alojamento de atletas do Clube 1992.",
+};
+export type Assunto = keyof typeof contatos;
+
+// Planos. Dados do briefing do Adriano (23/12/2026).
+export type Plano = { nome: string; valor: number; condicao: string };
+
+// Planos de sócio: o Adriano ainda vai definir. Enquanto a lista estiver vazia,
+// a página de planos mostra só o convite para o WhatsApp, sem valores.
+export const planosSocio: Plano[] = [];
+
+export const planosEscolinha: Plano[] = [
+  { nome: "12 meses", valor: 150, condicao: "Com contrato" },
+  { nome: "6 meses", valor: 180, condicao: "Com contrato" },
+  { nome: "Mensal", valor: 200, condicao: "Sem compromisso" },
+];
+export const multaEscolinha = 300; // cancelamento do contrato
+
+export const horariosEscolinha = [
+  { turma: "Kids 3, 4 e 5 anos", dias: "Terça e quinta", horario: "18h às 19h30", quadra: "Quadra de dentro" },
+  { turma: "Sub-7, 8 e 9", dias: "Segunda e quarta", horario: "18h às 19h30", quadra: "Quadra de dentro" },
+  { turma: "Sub-10, 11 e 12", dias: "Segunda e quarta", horario: "18h às 19h30", quadra: "Quadra de fora" },
+  { turma: "Sub-13, 14 e 15", dias: "Terça e quinta", horario: "18h às 19h30", quadra: "Quadra de fora" },
+];
+
+export const camisaTreino = 70;
+
+export const competicao = {
+  temporada: 2027,
+  apresentacao: "em fevereiro, com data a confirmar",
+  citadasNoVideo: [
+    "Gaúchão sub-13, sub-15 e sub-17",
+    "Sub-20 em 2026",
+    "Série A2 em 2025",
+    "Valesanito, na Argentina",
+    "BG Prime",
+  ],
+};
+
+export const VIDEO_ALOJAMENTO_ID = "91DScBNnZnQ";
+export const CAPA_VIDEO = "/img/site/bus.webp";
 
 export const formatPreco = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -198,9 +245,17 @@ export const alojamentos: { dorm: string; src: string; alt: string }[] = [
   { dorm: "06", src: "/img/alojamentos/6d.webp", alt: "Manta 1992 Clube no dormitório 06" },
 ];
 
+export const alojamento = {
+  capacidade: 50,
+  mensalidade: 1800, // temporada 2027, sem café da manhã
+  temporada: 2027,
+};
+
 export const alojamentoItens = [
-  "Camas e colchões sob medida",
-  "Guarda-roupas sob medida",
+  "Quartos para 4 e para 6 atletas",
+  "Cama de ferro e colchão novo",
+  "Guarda-roupa com chave",
+  "TV",
   "Ar-condicionado",
   "Lençóis e toalhas de rosto e banho",
   "Wi‑Fi",
@@ -240,3 +295,10 @@ export const estadioFotos = [
   { src: "/img/estadio/camarote.webp", alt: "Render de um camarote com sofás e vista para o campo", legenda: "Camarote" },
   { src: "/img/estadio/terraplanagem.webp", alt: "Foto aérea da terraplanagem do terreno do estádio", legenda: "Terraplanagem do terreno" },
 ];
+
+// Página do idealizador
+export const idealizador = {
+  nome: "Adriano Strack",
+  foto: null as string | null, // ex.: "/img/idealizador/adriano.webp"
+  mostrarProjetos: false, // mostra o bloco de outros projetos
+};

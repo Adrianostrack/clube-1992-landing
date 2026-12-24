@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "../components/legalPage";
-import { ADDRESS, CNPJ, EMAIL, NOME_ENTIDADE, WHATSAPP_DISPLAY } from "../data/club";
+import { ADDRESS, CNPJ, EMAIL, NOME_ENTIDADE, PRIVACIDADE_ATUALIZADA_EM, WHATSAPP_DISPLAY } from "../data/club";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade · Clube 1992",
@@ -13,6 +13,7 @@ export default function PrivacidadePage() {
     <LegalPage
       eyebrow="LGPD"
       titulo="Política de Privacidade"
+      atualizadaEm={PRIVACIDADE_ATUALIZADA_EM}
       intro={
         <p>
           Esta política explica quais dados pessoais o {NOME_ENTIDADE}
@@ -60,8 +61,10 @@ export default function PrivacidadePage() {
               <p>
                 <strong>Armazenamento no seu navegador.</strong> O site guarda,
                 só durante a visita, se a animação de abertura já foi exibida e
-                de onde você chegou (site, anúncio do Google ou Instagram). Isso
-                fica no seu navegador e é apagado quando você fecha a aba.
+                de onde você chegou (site, anúncio do Google ou Instagram) e o
+                nome da campanha do anúncio. Isso é apagado quando você fecha a
+                aba. A origem e a campanha também entram na medição do Google e
+                da Meta descrita acima.
               </p>
             </>
           ),
@@ -98,6 +101,7 @@ export default function PrivacidadePage() {
                 <li>WhatsApp (Meta), onde acontecem as conversas.</li>
                 <li>Kommo, sistema onde organizamos os atendimentos.</li>
                 <li>Google (Tag Manager e Analytics) e Meta (Pixel), para medir visitas e anúncios.</li>
+                <li>YouTube (Google), só quando você dá play em um vídeo do site.</li>
                 <li>Contabilidade e órgãos públicos, quando a lei exigir.</li>
               </ul>
               <p>
