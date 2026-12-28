@@ -162,7 +162,7 @@ export default function Home() {
               <div>
                 <dt className="eyebrow text-ink/50">Piscina</dt>
                 <dd className="mt-2 text-sm leading-snug">
-                  Hóspedes usam sem custo. Diária avulsa a partir de {formatPreco(diariaPiscina.crianca)}.{" "}
+                  Hóspedes usam sem custo. Diária avulsa a partir de {formatPreco(diariaPiscina.reduzida)}.{" "}
                   <a href="#piscina" className="underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark">
                     Ver
                   </a>
@@ -304,13 +304,13 @@ export default function Home() {
             <div className="rounded-3xl bg-ink p-6 text-bone md:col-span-6 md:col-start-7 md:p-8">
               <p className="eyebrow text-gold">Não é sócio? Venha passar o dia</p>
               <dl className="mt-4 grid grid-cols-2 gap-4 border-b border-bone/15 pb-5">
-                <div>
-                  <dt className="text-sm text-bone/60">Adulto</dt>
-                  <dd className="font-display text-5xl font-black leading-none">{formatPreco(diariaPiscina.adulto)}</dd>
+                <div className="flex flex-col justify-between">
+                  <dt className="text-sm text-bone/60">Homens</dt>
+                  <dd className="font-display text-5xl font-black leading-none">{formatPreco(diariaPiscina.homem)}</dd>
                 </div>
-                <div>
-                  <dt className="text-sm text-bone/60">Criança até {diariaPiscina.idadeCrianca} anos</dt>
-                  <dd className="font-display text-5xl font-black leading-none">{formatPreco(diariaPiscina.crianca)}</dd>
+                <div className="flex flex-col justify-between">
+                  <dt className="text-sm text-bone/60">Mulheres e crianças até {diariaPiscina.idadeCrianca} anos</dt>
+                  <dd className="font-display text-5xl font-black leading-none">{formatPreco(diariaPiscina.reduzida)}</dd>
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-bone/70">

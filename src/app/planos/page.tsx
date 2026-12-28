@@ -129,13 +129,13 @@ export default function PlanosPage() {
               Não é sócio? Pague a diária.
             </h2>
             <dl className="mt-8 grid grid-cols-2 gap-4 border-y border-ink/15 py-6">
-              <div>
-                <dt className="text-sm text-ink/60">Adulto</dt>
-                <dd className="mt-1 font-display text-6xl font-black leading-none">{formatPreco(diariaPiscina.adulto)}</dd>
+              <div className="flex flex-col justify-between">
+                <dt className="text-sm text-ink/60">Homens</dt>
+                <dd className="mt-1 font-display text-6xl font-black leading-none">{formatPreco(diariaPiscina.homem)}</dd>
               </div>
-              <div>
-                <dt className="text-sm text-ink/60">Criança até {diariaPiscina.idadeCrianca} anos</dt>
-                <dd className="mt-1 font-display text-6xl font-black leading-none">{formatPreco(diariaPiscina.crianca)}</dd>
+              <div className="flex flex-col justify-between">
+                <dt className="text-sm text-ink/60">Mulheres e crianças até {diariaPiscina.idadeCrianca} anos</dt>
+                <dd className="mt-1 font-display text-6xl font-black leading-none">{formatPreco(diariaPiscina.reduzida)}</dd>
               </div>
             </dl>
             <p className="mt-5 leading-relaxed text-ink/75">
