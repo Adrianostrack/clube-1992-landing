@@ -173,7 +173,11 @@ export default function HomeMotion({
         /* ---------- FOTOS: cortina que abre + zoom que assenta ---------- */
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
           const img = el.querySelector("img");
-          gsap
+          if (!img) return;
+          // Ao remontar (troca de largura), a foto com parallax guarda o scale(1.35) da montagem
+          // anterior, e o zoom terminava nele. Limpar faz o .from() voltar à escala do CSS.
+          gsap.set(img, { clearProps: "transform" });
+          const reveal = gsap
             .timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true } })
             .fromTo(
               el,
@@ -181,6 +185,10 @@ export default function HomeMotion({
               { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.out" }
             )
             .from(img, { scale: 1.35, duration: 1.6, ease: "expo.out" }, 0);
+          // O GSAP adia a medição de timelines para o próximo tick. Com a página já rolada,
+          // vários gatilhos "once" adiados se removem juntos no refresh do gatilho seguinte
+          // e ele quebra; medir aqui faz cada um se resolver sozinho.
+          reveal.scrollTrigger?.refresh();
         });
 
         /* ---------- PARALLAX dentro das fotos grandes ---------- */
