@@ -134,9 +134,9 @@ export const mensagemReserva = (cabana?: number) =>
 
 // Piscina para quem não é sócio (day use). Vale o ano todo, nos mesmos horários.
 export const diariaPiscina = {
-  adulto: 40,
-  crianca: 20, // até 12 anos
-  idadeCrianca: 12,
+  homem: 40, // a partir de 16 anos
+  reduzida: 20, // mulheres e crianças até 15 anos
+  idadeCrianca: 15,
 };
 
 export const mensagemPiscina = "Olá! Quero a diária da piscina do Clube 1992.";
