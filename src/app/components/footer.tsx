@@ -56,6 +56,7 @@ export default function Footer() {
           <p className="eyebrow text-gold">Clube</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/planos" className="hover:text-gold">Planos</Link></li>
+            <li><Link href="/day-use" className="hover:text-gold">Day use</Link></li>
             <li><Link href="/cabanas" className="hover:text-gold">Cabanas</Link></li>
             <li><Link href="/home#estrutura" className="hover:text-gold">Estrutura</Link></li>
             <li><Link href="/atletas" className="hover:text-gold">Atletas</Link></li>

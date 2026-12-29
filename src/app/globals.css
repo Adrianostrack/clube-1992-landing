@@ -55,6 +55,35 @@ body {
   );
 }
 
+/* Day use: furos do fecho da pulseira de preço, na cor do fundo da seção */
+.pulseira-furos {
+  background: radial-gradient(circle, #f2ede4 0.44rem, transparent 0.48rem) 0 50% / 2.67rem 2.67rem repeat-x;
+}
+
+/* Day use: dia fechado na semana e intervalo de limpeza na barra do relógio */
+.dia-fechado {
+  background-image: repeating-linear-gradient(135deg, rgba(242, 237, 228, 0.16) 0 1px, transparent 1px 9px);
+  box-shadow: inset 0 0 0 1px rgba(242, 237, 228, 0.16);
+}
+.barra-limpeza {
+  background: repeating-linear-gradient(135deg, #0d0c0a 0 3px, #6a4d29 3px 6px);
+}
+
+/* Day use: cada algarismo do relógio tem largura fixa, para a hora não tremer ao rolar */
+.relogio {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.relogio > span {
+  display: inline-block;
+  width: 0.52em;
+  text-align: center;
+}
+.relogio > i {
+  font-style: normal;
+  margin: 0 0.04em;
+}
+
 /* Preloader: escondido nas visitas seguintes e, por segurança, some sozinho se o JS falhar */
 html.skip-preloader .preloader {
   display: none;

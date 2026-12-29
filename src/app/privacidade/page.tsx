@@ -101,6 +101,7 @@ export default function PrivacidadePage() {
                 <li>WhatsApp (Meta), onde acontecem as conversas.</li>
                 <li>Google (Tag Manager e Analytics) e Meta (Pixel), para medir visitas e anúncios.</li>
                 <li>YouTube (Google), só quando você dá play em um vídeo do site.</li>
+                <li>Instagram (Meta), só quando você abre o vídeo da página de day use.</li>
                 <li>Contabilidade e órgãos públicos, quando a lei exigir.</li>
               </ul>
               <p>

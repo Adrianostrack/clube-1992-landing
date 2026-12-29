@@ -143,10 +143,16 @@ export default function HomeMotion({
             mask: "lines",
             autoSplit: true,
             onSplit: (self) => {
-              // folga no topo da máscara para não cortar o acento das maiúsculas (ATÉ, NÃO)
-              gsap.set(self.masks, { paddingTop: "0.2em", marginTop: "-0.2em" });
+              // folga na máscara para não cortar o acento nem a cedilha das maiúsculas (ATÉ, NÃO, PREÇOS)
+              // (as margens negativas de linhas vizinhas não se somam, por isso a de cima compensa as duas)
+              gsap.set(self.masks, {
+                paddingTop: "0.2em",
+                paddingBottom: "0.16em",
+                marginTop: (i) => (i === 0 ? "-0.2em" : "-0.36em"),
+                marginBottom: (i, _el, todas) => (i === todas.length - 1 ? "-0.16em" : "0em"),
+              });
               return gsap.from(self.lines, {
-                yPercent: 105,
+                yPercent: 125,
                 duration: 1.1,
                 ease: "expo.out",
                 stagger: 0.09,

@@ -13,7 +13,7 @@ export const RAZAO_SOCIAL = "1992 CLUBE";
 export const CNPJ = "36.705.767/0001-63";
 export const NOME_ENTIDADE = RAZAO_SOCIAL || "Clube 1992";
 export const POLITICAS_ATUALIZADAS_EM = "24 de novembro de 2026";
-export const PRIVACIDADE_ATUALIZADA_EM = "24 de dezembro de 2026";
+export const PRIVACIDADE_ATUALIZADA_EM = "28 de dezembro de 2026";
 
 export const whatsapp = (message?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${
@@ -132,14 +132,14 @@ export const codigoReserva = (origem: Origem, cabana?: number) =>
 export const mensagemReserva = (cabana?: number) =>
   cabana ? `Olá! Quero reservar a Cabana ${cabana}.` : "Olá! Quero saber qual cabana está disponível.";
 
-// Piscina para quem não é sócio (day use). Vale o ano todo, nos mesmos horários.
+// Day use: preço por pessoa para quem não é sócio. Horários, regras e quiosque ficam em data/dayUse.ts.
 export const diariaPiscina = {
   homem: 40, // a partir de 16 anos
   reduzida: 20, // mulheres e crianças até 15 anos
   idadeCrianca: 15,
 };
 
-export const mensagemPiscina = "Olá! Quero a diária da piscina do Clube 1992.";
+export const mensagemPiscina = "Olá! Quero saber sobre o day use do Clube 1992.";
 
 // Assuntos dos botões de WhatsApp fora das cabanas (segunda parte do código, ex.: IG-SOCIO)
 export const contatos = {
@@ -147,6 +147,7 @@ export const contatos = {
   ESCOLINHA: "Olá! Quero agendar a aula gratuita da escolinha do Clube 1992.",
   COMPETICAO: "Olá! Quero saber sobre as equipes de competição do Clube 1992.",
   ALOJAMENTO: "Olá! Quero saber sobre o alojamento de atletas do Clube 1992.",
+  QUIOSQUE: "Olá! Quero reservar um quiosque no Clube 1992.\nNome:\nData:\nNúmero de pessoas:",
 };
 export type Assunto = keyof typeof contatos;
 
