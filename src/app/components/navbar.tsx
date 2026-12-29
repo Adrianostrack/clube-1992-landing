@@ -3,13 +3,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { codigoReserva, contatos, mensagemReserva, whatsapp } from "../data/club";
+import { codigoReserva, contatos, mensagemPiscina, mensagemReserva, whatsapp } from "../data/club";
 import { useOrigem } from "./reservarLink";
 import { entidades } from "./filiacoes";
 
 const clubLinks = [
   { href: "/home#clube", label: "O clube" },
   { href: "/planos", label: "Planos" },
+  { href: "/day-use", label: "Day use" },
   { href: "/cabanas", label: "Cabanas" },
   { href: "/home#estrutura", label: "Estrutura" },
   { href: "/atletas", label: "Atletas" },
@@ -27,11 +28,14 @@ export default function Navbar() {
   const isHome = pathname === "/home" || pathname === "/home/" || pathname === "/";
   const isCabanas = pathname?.startsWith("/cabanas") ?? false;
   const isPlanos = pathname?.startsWith("/planos") ?? false;
+  const isDayUse = pathname?.startsWith("/day-use") ?? false;
   const enxuto = isCabanas || isPlanos;
   const links = enxuto ? semLinks : clubLinks;
   const origem = useOrigem();
   const cta = isCabanas
     ? { label: "Reservar pelo WhatsApp", href: whatsapp(mensagemReserva()), codigo: codigoReserva(origem) }
+    : isDayUse
+    ? { label: "Chamar no WhatsApp", href: whatsapp(mensagemPiscina), codigo: `${origem}-PISCINA` }
     : {
         label: isPlanos ? "Quero ser sócio" : "Associe-se",
         href: whatsapp(contatos.SOCIO),
@@ -182,7 +186,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="mt-8 rounded-full bg-gold py-4 text-center font-semibold text-ink"
             >
-              {cta.label} pelo WhatsApp
+              {isDayUse ? cta.label : `${cta.label} pelo WhatsApp`}
             </a>
           </nav>
         </div>

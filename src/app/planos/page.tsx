@@ -13,6 +13,7 @@ import {
   planosEscolinha,
   planosSocio,
 } from "../data/club";
+import { dayUse } from "../data/dayUse";
 
 // Página de destino dos anúncios (Meta e Google): planos primeiro, menu enxuto e botão de WhatsApp.
 export const metadata: Metadata = {
@@ -139,15 +140,23 @@ export default function PlanosPage() {
               </div>
             </dl>
             <p className="mt-5 leading-relaxed text-ink/75">
-              Por pessoa, para usar a piscina em qualquer época do ano, das
-              9h às 12h30 e das 13h30 às 18h30.
+              Day use por pessoa, {dayUse.dias}, {dayUse.horario}. Vale na
+              temporada da piscina, {dayUse.temporada}.
             </p>
-            <ReservarLink
-              piscina
-              className="mt-8 block rounded-full bg-ink px-7 py-4 text-center font-semibold text-bone transition-colors hover:bg-coal sm:inline-block"
-            >
-              Garantir a diária no WhatsApp
-            </ReservarLink>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <ReservarLink
+                piscina
+                className="rounded-full bg-ink px-7 py-4 text-center font-semibold text-bone transition-colors hover:bg-coal"
+              >
+                Chamar no WhatsApp
+              </ReservarLink>
+              <Link
+                href="/day-use"
+                className="text-center font-semibold underline decoration-gold decoration-2 underline-offset-8 hover:text-gold-dark"
+              >
+                Como funciona o day use
+              </Link>
+            </div>
           </div>
         </div>
       </section>

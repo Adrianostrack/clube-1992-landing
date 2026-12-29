@@ -21,6 +21,7 @@ import {
   teamStructure,
   whatsapp,
 } from "../data/club";
+import { dayUse } from "../data/dayUse";
 
 const VISITA = whatsapp("Olá! Quero agendar o dia grátis para conhecer o Clube 1992.");
 
@@ -314,15 +315,22 @@ export default function Home() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-bone/70">
-                Diária por pessoa, o ano todo. Das 9h às 12h30 e das 13h30 às 18h30.
+                Day use por pessoa, {dayUse.dias}, {dayUse.horario}. A piscina
+                fecha para limpeza {dayUse.limpeza}.
               </p>
               <ReservarLink
                 piscina
                 magnetic
                 className="mt-6 block rounded-full bg-gold px-7 py-4 text-center font-semibold text-ink transition-colors hover:bg-bone"
               >
-                Garantir a diária no WhatsApp
+                Chamar no WhatsApp
               </ReservarLink>
+              <Link
+                href="/day-use"
+                className="mt-5 block text-center font-semibold underline decoration-gold decoration-2 underline-offset-8 hover:text-gold"
+              >
+                Como funciona o day use
+              </Link>
             </div>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
