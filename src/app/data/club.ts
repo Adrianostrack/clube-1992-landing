@@ -86,7 +86,7 @@ export const FRASE_BASE =
   "Cabanas dentro do Clube 1992, em Carazinho, com piscina e academia para hóspedes.";
 
 export const DESCRICAO_BASE =
-  "Cabana de madeira dentro do Clube 1992, em Carazinho (RS). Você usa a piscina, aberta o ano todo, e a academia durante a estadia, além dos quiosques e da área de churrasco do clube. A cabana tem cama confortável, ar-condicionado, Smart TV, Wi‑Fi, kit de toalhas e estacionamento gratuito e seguro. Banheiro privativo e cozinha com utensílios básicos. Ideal para casais.";
+  "Cabana de madeira dentro do Clube 1992, em Carazinho (RS). Você usa a piscina, aberta na temporada de verão, e a academia durante a estadia, além dos quiosques e da área de churrasco do clube. A cabana tem cama confortável, ar-condicionado, Smart TV, Wi‑Fi, kit de toalhas e estacionamento gratuito e seguro. Banheiro privativo e cozinha com utensílios básicos. Ideal para casais.";
 
 export const hospedagem = {
   diaria1: 150, // 1 pessoa, todos os dias, igual nas 5 cabanas
@@ -117,10 +117,11 @@ export const regrasHospedagem = [
 ];
 
 export const TEXTO_PISCINA_ACADEMIA =
-  "Durante a estadia, você usa a piscina (o ano todo, das 9h às 12h30 e das 13h30 às 18h30) e a academia (segunda a sexta, das 6h às 22h; sábado, das 9h às 17h; fechada aos domingos). Pedimos que respeite os horários e as regras de cada área.";
+  "Durante a estadia, você usa a piscina (de 21/11 a 30/03, de quarta a domingo, das 10h às 12h e das 13h30 às 20h; fechada na segunda e na terça para manutenção) e a academia (segunda a sexta, das 6h às 22h; sábado, das 9h às 17h; fechada aos domingos). Pedimos que respeite os horários e as regras de cada área.";
 
 export const horariosAreas = [
-  { area: "Piscina", quando: "Das 9h às 12h30 e das 13h30 às 18h30", obs: "Aberta o ano todo" },
+  { area: "Piscina", quando: "Quarta a domingo, das 10h às 12h e das 13h30 às 20h", obs: "De 21/11 a 30/03" },
+  { area: "Piscina", quando: "Segunda e terça", obs: "Fechada para manutenção" },
   { area: "Academia", quando: "Segunda a sexta, das 6h às 22h", obs: "Aberta para hóspedes e sócios" },
   { area: "Academia", quando: "Sábado, das 9h às 17h", obs: "Fechada aos domingos" },
 ];

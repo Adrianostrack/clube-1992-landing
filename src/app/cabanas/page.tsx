@@ -26,7 +26,7 @@ const MAPA_EMBED =
 const porQue = [
   {
     titulo: "Piscina e academia incluídas",
-    texto: "A piscina o ano todo e a academia de segunda a sábado, sem custo extra.",
+    texto: "A piscina de quarta a domingo, na temporada, e a academia de segunda a sábado, sem custo extra.",
     src: "/img/site/pool-sunset.webp",
     alt: "Piscina do clube no fim da tarde",
   },
@@ -60,7 +60,7 @@ const passos = [
 const faq = [
   { p: "Aceita animais?", r: "Sim." },
   { p: "E crianças?", r: "Colchão no chão para até 2 crianças da família, sem custo extra." },
-  { p: "A piscina funciona o ano todo?", r: "Sim, das 9h às 12h30 e das 13h30 às 18h30." },
+  { p: "A piscina funciona o ano todo?", r: "Não. Ela abre de 21/11 a 30/03, de quarta a domingo, das 10h às 20h, e fecha para limpeza das 12h às 13h30. Na segunda e na terça fica fechada para manutenção." },
   { p: "Check-in e check-out?", r: "A partir das 14h e até as 12h." },
   { p: "Cancelamento?", r: "Pagamento integral para reservar, sem reembolso." },
   { p: "Estadia mínima?", r: "1 noite." },
@@ -95,7 +95,7 @@ export default function CabanasPage() {
             </h1>
             <p data-fade className="mt-6 max-w-xl text-lg leading-relaxed text-bone/80">
               Durma dentro do Clube 1992. Piscina e academia incluídas na
-              estadia, o ano todo.
+              estadia.
             </p>
             {hospedagem.precoAPartirDe !== null && (
               <p data-fade className="mt-6">
