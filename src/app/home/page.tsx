@@ -230,7 +230,7 @@ export default function Home() {
               )}
               <span className="mt-4 flex flex-wrap gap-2">
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
-                  Piscina inclusa · o ano todo
+                  Piscina inclusa na temporada
                 </span>
                 <span className="rounded-full border border-gold/60 px-3 py-1 text-sm text-gold">
                   Academia inclusa
@@ -296,7 +296,9 @@ export default function Home() {
                 <h3 className="font-display text-4xl font-extrabold uppercase leading-none">Piscinas</h3>
                 <p data-fade className="mt-3 text-ink/70">
                   Piscina principal com ilhas de palmeira, piscinas menores ao
-                  lado e o 1992 desenhado no fundo. Aberta o ano todo.
+                  lado e o 1992 desenhado no fundo. Aberta na
+                  temporada, {dayUse.temporada}. Na segunda e na
+                  terça, fecha para manutenção.
                 </p>
               </div>
             </div>
