@@ -59,7 +59,7 @@ export const observacoes = [
     texto:
       "Na secretaria, na chegada, ou por Pix antes da visita. Se pagar antes, a secretaria passa a chave pelo WhatsApp. Em qualquer caso, a pulseira é retirada na secretaria.",
   },
-  { titulo: "Quadras", texto: "R$ 12 por pessoa por hora, pagas à parte. Não estão incluídas no day use." },
+  { titulo: "Quadras", texto: "Inclusas no day use, sem pagar a mais." },
   {
     titulo: "Sócios e convidados",
     texto: "Sócio do clube usa o day use pelo próprio plano. Convidado de sócio paga o day use normal.",
@@ -107,7 +107,7 @@ export const regras = [
       { titulo: "Ducha", texto: "É obrigatória antes de entrar na piscina." },
       {
         titulo: "Menores de idade",
-        texto: "Pagam o day use normalmente. Quem tem menos de 18 anos não entra sem um responsável junto.",
+        texto: "Pagam o day use normalmente. Quem tem menos de 18 anos vem, de preferência, com um responsável junto.",
       },
       {
         titulo: "Estacionamento",

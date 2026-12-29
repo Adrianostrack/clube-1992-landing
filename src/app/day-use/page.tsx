@@ -442,9 +442,6 @@ export default function DayUsePage() {
                 O quiosque funciona de quarta a domingo, das 10h às 20h. Cada
                 pessoa paga o day use normal, à parte do quiosque.
               </p>
-              <AteData ate="2026-12-31" hoje={hoje}>
-                <p className="mt-4 font-semibold">Dia 31/12: todos os quiosques já estão reservados.</p>
-              </AteData>
             </div>
 
             <div className="lg:col-span-5 lg:col-start-8">
