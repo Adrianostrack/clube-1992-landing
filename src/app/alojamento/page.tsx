@@ -24,8 +24,9 @@ const SECTIONS = [
 
 const dia = [
   { titulo: "Manhã", texto: "Acorda às 6h, faz academia com profissional e vai para a escola." },
-  { titulo: "Tarde", texto: "Almoço, descanso e treino, todos os dias." },
-  { titulo: "Aulas", texto: "Inglês às terças e quintas, oratória e tática de campo." },
+  { titulo: "Tarde", texto: "Almoço de segunda a sábado, descanso e treino." },
+  { titulo: "Aulas", texto: "Oratória na segunda-feira, às 19h. Inglês na terça e na quinta. Também tem aula de tática de campo." },
+  { titulo: "Domingo", texto: "É a folga da cozinheira, então o clube não serve refeição." },
 ];
 
 const apoio = [
@@ -35,10 +36,19 @@ const apoio = [
       "Quatro escolas parceiras ficam perto do clube. O clube acompanha as notas e dá reforço. Quem repete de ano ou abandona a escola sai do clube e não volta.",
   },
   {
-    titulo: "Refeitório",
-    texto: "Liberado pela vigilância sanitária e pelas federações. No prato, arroz, feijão, carne e massa.",
+    titulo: "Transferência escolar",
+    texto: "O clube cuida de toda a transferência do atleta para a escola daqui.",
   },
-  { titulo: "Saúde", texto: "Centro médico com fisioterapeuta no clube." },
+  {
+    titulo: "Refeitório",
+    texto:
+      "Liberado pela vigilância sanitária e pelas federações. No prato, arroz, feijão, carne e massa. No domingo não tem refeição.",
+  },
+  {
+    titulo: "Saúde",
+    texto:
+      "Centro médico com fisioterapeuta no clube. Se o atleta passar mal, o clube se responsabiliza e leva para a UPA ou para o hospital.",
+  },
   {
     titulo: "Estrutura",
     texto: "Academia, sauna, piscina, três campos de society, três quadras de areia e sala de aula.",
@@ -114,13 +124,13 @@ export default function AlojamentoPage() {
               <span className="whitespace-nowrap"> por mês</span>
             </p>
             <p className="mt-5 leading-relaxed text-ink/85">
-              Inclui alojamento e alimentação. Quem fica no alojamento não paga
+              Inclui alojamento e alimentação, menos no domingo. Quem fica no alojamento não paga
               a mensalidade de competição.
             </p>
             <ul className="mt-5 space-y-3 border-t border-ink/25 pt-5 leading-relaxed text-ink/85">
               <li>
-                O café da manhã é por conta do atleta. Os alojamentos têm
-                cozinha para preparar.
+                O café da manhã, todos os dias, e as refeições de domingo são por
+                conta do atleta. Os alojamentos têm cozinha para preparar.
               </li>
               <li>
                 Viagens e inscrições de campeonato são à parte. O clube faz
