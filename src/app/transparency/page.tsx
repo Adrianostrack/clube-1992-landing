@@ -48,18 +48,11 @@ export default function Transparency() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 animate-slide-in-left">
-          <h2 className="text-2xl font-semibold text-gray-800 mb-6">
-            Despesas Mensais
-          </h2>
-          <Spreadsheet />
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 animate-slide-in-right">
+        <div className="bg-white rounded-2xl shadow-xl p-8 lg:col-span-2 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 animate-slide-in-right">
           <h2 className="text-2xl font-semibold text-gray-800 mb-6">
             Documentos Oficiais
           </h2>
-          <div className="flex flex-col space-y-3 w-full">
+          <div className="grid w-full gap-3 md:grid-cols-2">
             {[
               {
                 href: "/documents/Estatuto Clube 1992.pdf",
@@ -201,18 +194,6 @@ export default function Transparency() {
           transform: scale(1.02);
         }
       `}</style>
-    </div>
-  );
-}
-
-function Spreadsheet() {
-  return (
-    <div className="w-full rounded-lg overflow-hidden shadow-md">
-      <iframe
-        src="https://docs.google.com/spreadsheets/d/1zyYncw4N_afDImxh9OioS2knPxpD2lAE3GaRLYAleTY/preview"
-        style={{ width: "100%", height: "70vh", border: "none" }}
-        allowFullScreen
-      ></iframe>
     </div>
   );
 }

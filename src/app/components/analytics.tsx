@@ -57,7 +57,7 @@ export default function Analytics() {
         event: "whatsapp_click",
         whatsapp_codigo: codigo, // ex.: SITE-C3, GADS-GERAL
         whatsapp_origem: codigo.split("-")[0] || detectarOrigem(),
-        whatsapp_cabana: codigo.split("-")[1] || "", // C1..C5, GERAL, PISCINA (day use), QUIOSQUE, SOCIO, ESCOLINHA, COMPETICAO ou ALOJAMENTO
+        whatsapp_cabana: codigo.split("-")[1] || "", // C1..C5, GERAL, PISCINA (day use), QUIOSQUE, SOCIO, ESCOLINHA, COMPETICAO, INSCRICAO ou ALOJAMENTO
         utm_source: source,
         utm_campaign: campaign,
         link_text: (a.textContent || "").trim().slice(0, 80),

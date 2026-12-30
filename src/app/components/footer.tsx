@@ -59,7 +59,8 @@ export default function Footer() {
             <li><Link href="/day-use" className="hover:text-gold">Day use</Link></li>
             <li><Link href="/cabanas" className="hover:text-gold">Cabanas</Link></li>
             <li><Link href="/home#estrutura" className="hover:text-gold">Estrutura</Link></li>
-            <li><Link href="/atletas" className="hover:text-gold">Atletas</Link></li>
+            <li><Link href="/escolinha" className="hover:text-gold">Escolinha</Link></li>
+            <li><Link href="/competicao" className="hover:text-gold">Competição</Link></li>
             <li><Link href="/alojamento" className="hover:text-gold">Alojamento</Link></li>
             <li><Link href="/idealizador" className="hover:text-gold">Idealizador</Link></li>
             <li><Link href="/transparency" className="hover:text-gold">Transparência</Link></li>

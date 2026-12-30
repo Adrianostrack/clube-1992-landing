@@ -2,6 +2,9 @@
 
 export const WHATSAPP_NUMBER = "5554984487198";
 export const WHATSAPP_DISPLAY = "(54) 98448-7198";
+// Departamento de Esportes: atende competição e alojamento
+export const WHATSAPP_ESPORTES = "5554999600427";
+export const WHATSAPP_ESPORTES_DISPLAY = "(54) 99960-0427";
 export const EMAIL = "atendimento@clube1992.com.br";
 export const ADDRESS = "Av. Flores da Cunha, 3211 · Glória · Carazinho/RS";
 export const MAPS_URL =
@@ -15,8 +18,8 @@ export const NOME_ENTIDADE = RAZAO_SOCIAL || "Clube 1992";
 export const POLITICAS_ATUALIZADAS_EM = "24 de novembro de 2026";
 export const PRIVACIDADE_ATUALIZADA_EM = "28 de dezembro de 2026";
 
-export const whatsapp = (message?: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}${
+export const whatsapp = (message?: string, numero = WHATSAPP_NUMBER) =>
+  `https://wa.me/${numero}${
     message ? `?text=${encodeURIComponent(message)}` : ""
   }`;
 
@@ -147,13 +150,19 @@ export const contatos = {
   SOCIO: "Olá! Quero ser sócio do Clube 1992.",
   ESCOLINHA: "Olá! Quero agendar a aula gratuita da escolinha do Clube 1992.",
   COMPETICAO: "Olá! Quero saber sobre as equipes de competição do Clube 1992.",
+  INSCRICAO: "Olá! Quero me inscrever na competição do Clube 1992.\nNome do atleta:\nData de nascimento:\nCidade:\nPlano (anual, semestral ou mensal):",
   ALOJAMENTO: "Olá! Quero saber sobre o alojamento de atletas do Clube 1992.",
   QUIOSQUE: "Olá! Quero reservar um quiosque no Clube 1992.\nNome:\nData:\nNúmero de pessoas:",
 };
 export type Assunto = keyof typeof contatos;
 
+// Assuntos que caem no WhatsApp do Departamento de Esportes; os demais vão para o número geral
+const assuntosEsportes: Assunto[] = ["COMPETICAO", "INSCRICAO", "ALOJAMENTO"];
+export const whatsappAssunto = (assunto: Assunto) =>
+  whatsapp(contatos[assunto], assuntosEsportes.includes(assunto) ? WHATSAPP_ESPORTES : WHATSAPP_NUMBER);
+
 // Planos. Dados do briefing do Adriano (23/12/2026).
-export type Plano = { nome: string; valor: number; condicao: string };
+export type Plano = { nome: string; valor: number; condicao: string; total?: string };
 
 // Planos de sócio: atendimento pelo WhatsApp. Enquanto a lista estiver vazia,
 // a página de planos mostra só o convite para o WhatsApp, sem valores.
@@ -175,9 +184,28 @@ export const horariosEscolinha = [
 
 export const camisaTreino = 70;
 
+// Competição: documento "Temporada 2027" do Adriano (29/12/2026).
+// Valem para quem mora em Carazinho ou na região. Quem está no alojamento não paga estes planos.
+export const planosCompeticao: Plano[] = [
+  { nome: "Anual", valor: 150, condicao: "Contrato de 12 meses", total: "Total de R$ 1.800" },
+  { nome: "Semestral", valor: 180, condicao: "Contrato de 6 meses", total: "Total de R$ 1.080" },
+  { nome: "Mensal", valor: 200, condicao: "Sem contrato" },
+];
+
+export const datasTemporada = [
+  { quando: "6, 7 ou 8 de fevereiro", oque: "Chegada ao alojamento, em horário comercial", soAlojamento: true },
+  { quando: "8 de fevereiro, ao meio-dia", oque: "Começa a alimentação do alojamento", soAlojamento: true },
+  { quando: "8 de fevereiro, às 13h30", oque: "Apresentação dos atletas no Clube 1992", soAlojamento: false },
+];
+
+// Aplicativo do clube nas lojas. Loja com link vazio não aparece no site.
+export const aplicativo = {
+  appStore: "https://apps.apple.com/br/app/clube1992/id6758372903",
+  googlePlay: "", // falta o link
+};
+
 export const competicao = {
   temporada: 2027,
-  apresentacao: "em 8 de fevereiro",
   citadasNoVideo: [
     "Gaúchão sub-13, sub-15 e sub-17",
     "Sub-20 em 2026",

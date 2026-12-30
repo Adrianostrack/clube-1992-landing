@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AppClube from "../components/appClube";
+import DatasTemporada from "../components/datasTemporada";
 import HomeMotion from "../components/motion/homeMotion";
 import Photo from "../components/photo";
 import VideoClube from "../components/videoClube";
 import WhatsLink from "../components/whatsLink";
-import { alojamento, alojamentoItens, alojamentos, formatPreco } from "../data/club";
+import { WHATSAPP_ESPORTES_DISPLAY, alojamento, alojamentoItens, alojamentos, datasTemporada, formatPreco } from "../data/club";
 
 // Link separado para mandar a quem quer saber do alojamento. O vídeo é o mesmo da página Atletas.
 export const metadata: Metadata = {
@@ -30,13 +32,21 @@ const apoio = [
   {
     titulo: "Estudo",
     texto:
-      "Quatro escolas parceiras ficam perto do clube. O clube acompanha as notas e dá reforço. Quem é reprovado ou abandona a escola sai do clube.",
+      "Quatro escolas parceiras ficam perto do clube. O clube acompanha as notas e dá reforço. Quem repete de ano ou abandona a escola sai do clube e não volta.",
   },
   {
     titulo: "Refeitório",
     texto: "Liberado pela vigilância sanitária e pelas federações. No prato, arroz, feijão, carne e massa.",
   },
   { titulo: "Saúde", texto: "Centro médico com fisioterapeuta no clube." },
+  {
+    titulo: "Estrutura",
+    texto: "Academia, sauna, piscina, três campos de society, três quadras de areia e sala de aula.",
+  },
+  {
+    titulo: "Regras",
+    texto: "Higiene do alojamento, comportamento e rendimento na escola são cobrados de todos.",
+  },
 ];
 
 export default function AlojamentoPage() {
@@ -104,15 +114,32 @@ export default function AlojamentoPage() {
               <span className="whitespace-nowrap"> por mês</span>
             </p>
             <p className="mt-5 leading-relaxed text-ink/85">
-              Não inclui café da manhã. Os alojamentos têm cozinha, e o próprio
-              atleta prepara o café.
+              Inclui alojamento e alimentação. Quem fica no alojamento não paga
+              a mensalidade de competição.
             </p>
+            <ul className="mt-5 space-y-3 border-t border-ink/25 pt-5 leading-relaxed text-ink/85">
+              <li>
+                O café da manhã é por conta do atleta. Os alojamentos têm
+                cozinha para preparar.
+              </li>
+              <li>
+                Viagens e inscrições de campeonato são à parte. O clube faz
+                rifas e ações para ajudar a arrecadar.
+              </li>
+              <li>
+                O desconto é por mérito, para quem se dedica nos treinos, na
+                escola e no alojamento.
+              </li>
+            </ul>
             <WhatsLink
               assunto="ALOJAMENTO"
               className="mt-8 block rounded-full bg-ink px-7 py-4 text-center font-semibold text-bone transition-colors hover:bg-coal"
             >
               Falar sobre o alojamento
             </WhatsLink>
+            <p className="mt-4 text-center text-sm text-ink/75">
+              Departamento de Esportes: {WHATSAPP_ESPORTES_DISPLAY}
+            </p>
           </div>
         </div>
       </section>
@@ -132,6 +159,11 @@ export default function AlojamentoPage() {
                 </div>
               ))}
             </dl>
+            <h3 className="mt-14 font-display text-4xl font-black uppercase leading-none">
+              Chegada em {alojamento.temporada}
+            </h3>
+            <DatasTemporada datas={datasTemporada} className="mt-6" />
+            <AppClube className="mt-14" />
           </div>
           <dl className="space-y-10 lg:col-span-5 lg:col-start-8 lg:pt-4">
             {apoio.map((a) => (
@@ -144,10 +176,10 @@ export default function AlojamentoPage() {
               <dt className="sr-only">Mais sobre o futebol</dt>
               <dd>
                 <Link
-                  href="/atletas"
+                  href="/competicao"
                   className="font-semibold underline decoration-gold decoration-2 underline-offset-8 hover:text-gold"
                 >
-                  Escolinha e competição no 1992
+                  Atletas de competição do 1992
                 </Link>
               </dd>
             </div>
