@@ -3,6 +3,7 @@ import Link from "next/link";
 import Photo from "../components/photo";
 import HomeMotion from "../components/motion/homeMotion";
 import ReservarLink from "../components/reservarLink";
+import PlanosGrade from "../components/planosGrade";
 import WhatsLink from "../components/whatsLink";
 import {
   cabanas,
@@ -74,25 +75,7 @@ export default function PlanosPage() {
               <p className="mt-3 leading-relaxed text-ink/75">
                 Para crianças e adolescentes, dos 3 aos 15 anos. Sem taxa de inscrição.
               </p>
-              <ul className="mt-6 grid border-t border-ink/15 sm:grid-cols-3">
-                {planosEscolinha.map((p, i) => (
-                  <li
-                    key={p.nome}
-                    className={`flex items-center justify-between gap-4 border-b border-ink/15 py-4 sm:block sm:border-b-0 sm:py-6 ${
-                      i > 0 ? "sm:border-l sm:pl-5" : ""
-                    }`}
-                  >
-                    <span>
-                      <span className="block font-semibold">{p.nome}</span>
-                      <span className="block text-sm text-ink/60">{p.condicao}</span>
-                    </span>
-                    <span className="block whitespace-nowrap sm:mt-4">
-                      <span className="font-display text-4xl font-black leading-none md:text-5xl">{formatPreco(p.valor)}</span>
-                      <span className="text-sm text-ink/60"> por mês</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <PlanosGrade planos={planosEscolinha} />
               <p className="mt-5 text-sm leading-relaxed text-ink/70 sm:border-t sm:border-ink/15 sm:pt-5">
                 Você tem direito a uma aula gratuita. Nos planos com contrato, a
                 multa para cancelar é de {formatPreco(multaEscolinha)}.
@@ -105,7 +88,7 @@ export default function PlanosPage() {
                   Agendar aula gratuita
                 </WhatsLink>
                 <Link
-                  href="/atletas#horarios"
+                  href="/escolinha#horarios"
                   className="text-center font-semibold underline decoration-gold decoration-2 underline-offset-8 hover:text-gold-dark"
                 >
                   Ver turmas e horários

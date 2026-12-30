@@ -1,5 +1,5 @@
 "use client";
-import { type Assunto, contatos, whatsapp } from "../data/club";
+import { type Assunto, whatsappAssunto } from "../data/club";
 import { useOrigem } from "./reservarLink";
 
 // Botão de WhatsApp por assunto; o código (ex.: IG-SOCIO) vai só para a medição
@@ -18,7 +18,7 @@ export default function WhatsLink({
   return (
     <a
       data-magnetic={magnetic || undefined}
-      href={whatsapp(contatos[assunto])}
+      href={whatsappAssunto(assunto)}
       data-codigo={`${origem}-${assunto}`}
       target="_blank"
       rel="noopener noreferrer"

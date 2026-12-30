@@ -13,7 +13,8 @@ const clubLinks = [
   { href: "/day-use", label: "Day use" },
   { href: "/cabanas", label: "Cabanas" },
   { href: "/home#estrutura", label: "Estrutura" },
-  { href: "/atletas", label: "Atletas" },
+  { href: "/escolinha", label: "Escolinha" },
+  { href: "/competicao", label: "Competição" },
   { href: "/home#estadio", label: "Estádio" },
   { href: "/transparency", label: "Transparência" },
 ];
@@ -94,7 +95,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-          <Link href="/home" className="flex items-center gap-3" aria-label="Clube 1992, início">
+          <Link href="/home" className="flex shrink-0 items-center gap-3" aria-label="Clube 1992, início">
             <Image
               src="/img/icons/icon.png"
               width={40}
@@ -107,7 +108,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-5 whitespace-nowrap text-sm font-medium">
             {links.map((l) => (
               <Link
                 key={l.href}
@@ -117,7 +118,10 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <NavCrests show={showCrests} />
+            {/* Entre 1024 e 1279 px não cabem os links e os escudos */}
+            <div className="hidden xl:block">
+              <NavCrests show={showCrests} />
+            </div>
             <a
               href={cta.href}
               data-codigo={cta.codigo}

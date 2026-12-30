@@ -436,13 +436,22 @@ export default function Home() {
               <PlacasFiliacao />
             </div>
 
-            <Link
-              data-magnetic
-              href="/atletas"
-              className="mt-10 inline-block rounded-full bg-gold px-7 py-4 text-center font-semibold text-ink transition-colors hover:bg-bone"
-            >
-              Escolinha e competição
-            </Link>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                data-magnetic
+                href="/escolinha"
+                className="rounded-full bg-gold px-7 py-4 text-center font-semibold text-ink transition-colors hover:bg-bone"
+              >
+                Conhecer a escolinha
+              </Link>
+              <Link
+                data-magnetic
+                href="/competicao"
+                className="rounded-full border border-bone/40 px-7 py-4 text-center font-semibold transition-colors hover:border-gold hover:text-gold"
+              >
+                Atletas de competição
+              </Link>
+            </div>
 
             <dl className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8">
               <div>
