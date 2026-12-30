@@ -287,7 +287,7 @@ export const alojamentoItens = [
   "Guarda-roupa com chave",
   "TV",
   "Ar-condicionado",
-  "Lençóis e toalhas de rosto e banho",
+  "Forro de cama, lençóis e toalhas de rosto e banho",
   "Wi‑Fi",
 ];
 
